@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FocusFlow — Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Layer -->
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-dot"></span>
+      FocusFlow
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" id="navSettings">⚙ Settings</a></li>
+      <li><a href="#" id="navTips">✦ Study Tips</a></li>
+      <li><a href="#" id="navFeedback">✉ Feedback</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#" id="mNavSettings">⚙ Settings</a>
+    <a href="#" id="mNavTips">✦ Study Tips</a>
+    <a href="#" id="mNavFeedback">✉ Feedback</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Greeting -->
+    <div class="greeting" id="greeting">
+      <p class="greeting-text">Good evening, scholar ✦</p>
+      <p class="greeting-sub">Stay focused. One session at a time.</p>
+    </div>
+
+    <!-- Mode Buttons -->
+    <div class="mode-buttons">
+      <button class="mode-btn active" data-mode="study" data-time="1500">
+        <span class="btn-icon">◉</span> Study
+      </button>
+      <button class="mode-btn" data-mode="short" data-time="300">
+        <span class="btn-icon">◌</span> Short Break
+      </button>
+      <button class="mode-btn" data-mode="long" data-time="900">
+        <span class="btn-icon">◎</span> Long Break
+      </button>
+    </div>
+
+    <!-- Timer Card -->
+    <div class="timer-card">
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 220 220">
+          <circle class="ring-track" cx="110" cy="110" r="96"/>
+          <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96"/>
+        </svg>
+        <div class="timer-inner">
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-label" id="timerLabel">Focus Time</div>
+        </div>
+      </div>
+
+      <!-- Custom Duration -->
+      <div class="duration-row">
+        <label class="dur-label">Set Duration</label>
+        <div class="dur-controls">
+          <button class="dur-btn" id="durMinus">−</button>
+          <span class="dur-val" id="durVal">25 min</span>
+          <button class="dur-btn" id="durPlus">+</button>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="timer-controls">
+        <button class="ctrl-btn secondary" id="resetBtn" title="Reset">↺</button>
+        <button class="ctrl-btn primary" id="startBtn">Start</button>
+        <button class="ctrl-btn secondary" id="skipBtn" title="Skip">⇥</button>
+      </div>
+
+      <!-- Session Dots -->
+      <div class="session-dots" id="sessionDots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <p class="session-count" id="sessionCount">Session 1 of 4</p>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="statFocus">0</div>
+        <div class="stat-lbl">Sessions Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statMins">0</div>
+        <div class="stat-lbl">Minutes Focused</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statStreak">0🔥</div>
+        <div class="stat-lbl">Day Streak</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== SETTINGS PANEL ===== -->
+  <div class="panel-overlay" id="settingsOverlay"></div>
+  <div class="settings-panel" id="settingsPanel">
+    <div class="panel-header">
+      <h2>Settings</h2>
+      <button class="panel-close" id="closeSettings">✕</button>
+    </div>
+    <div class="panel-body">
+      <h3 class="panel-section-title">Background Theme</h3>
+      <div class="bg-grid" id="bgGrid">
+        <!-- Filled by JS -->
+      </div>
+      <h3 class="panel-section-title">Timer Preferences</h3>
+      <div class="pref-row">
+        <label>Auto-start breaks</label>
+        <div class="toggle-wrap">
+          <input type="checkbox" id="autoBreak" class="toggle-input"/>
+          <label for="autoBreak" class="toggle-label"></label>
+        </div>
+      </div>
+      <div class="pref-row">
+        <label>Auto-start next session</label>
+        <div class="toggle-wrap">
+          <input type="checkbox" id="autoSession" class="toggle-input"/>
+          <label for="autoSession" class="toggle-label"></label>
+        </div>
+      </div>
+      <div class="pref-row">
+        <label>Sound notifications</label>
+        <div class="toggle-wrap">
+          <input type="checkbox" id="soundPref" class="toggle-input" checked/>
+          <label for="soundPref" class="toggle-label"></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STUDY TIPS PANEL ===== -->
+  <div class="panel-overlay" id="tipsOverlay"></div>
+  <div class="tips-panel" id="tipsPanel">
+    <div class="panel-header">
+      <h2>Study Tips ✦</h2>
+      <button class="panel-close" id="closeTips">✕</button>
+    </div>
+    <div class="panel-body tips-body">
+      <div class="tip-card">
+        <div class="tip-icon">🎯</div>
+        <div>
+          <strong>One Task at a Time</strong>
+          <p>Write down exactly ONE goal before each session. Eliminate ambiguity.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📵</div>
+        <div>
+          <strong>Silence Your Phone</strong>
+          <p>Put it face-down in another room. Even seeing it reduces cognition by 20%.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌊</div>
+        <div>
+          <strong>Embrace the Break</strong>
+          <p>Breaks aren't weakness — they're how your brain consolidates memory.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💧</div>
+        <div>
+          <strong>Hydrate Before Sessions</strong>
+          <p>Even mild dehydration impairs focus and working memory significantly.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌡️</div>
+        <div>
+          <strong>Cool Room = Sharp Mind</strong>
+          <p>Studies show 68–72°F (20–22°C) is the optimal temperature for focus.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">✍️</div>
+        <div>
+          <strong>Handwrite Key Concepts</strong>
+          <p>Writing by hand encodes information more deeply than typing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEEDBACK PANEL ===== -->
+  <div class="panel-overlay" id="feedbackOverlay"></div>
+  <div class="feedback-panel" id="feedbackPanel">
+    <div class="panel-header">
+      <h2>Send Feedback</h2>
+      <button class="panel-close" id="closeFeedback">✕</button>
+    </div>
+    <div class="panel-body">
+      <p class="feedback-intro">Help us make FocusFlow better for everyone.</p>
+      <div class="fb-group">
+        <label>How would you rate this app?</label>
+        <div class="star-row" id="starRow">
+          <span class="star" data-val="1">★</span>
+          <span class="star" data-val="2">★</span>
+          <span class="star" data-val="3">★</span>
+          <span class="star" data-val="4">★</span>
+          <span class="star" data-val="5">★</span>
+        </div>
+      </div>
+      <div class="fb-group">
+        <label>Your feedback</label>
+        <textarea class="fb-textarea" placeholder="Share your thoughts, ideas or bugs…" rows="5"></textarea>
+      </div>
+      <button class="fb-submit" id="fbSubmit">Send Feedback ✦</button>
+      <p class="fb-thanks hidden" id="fbThanks">Thank you! Your feedback means a lot 💙</p>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
